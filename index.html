@@ -5,265 +5,192 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#087b68">
 <meta name="description" content="NovaPay digital wallet app prototype">
+<link rel="manifest" href="manifest.json">
 <title>NovaPay — Digital Wallet</title>
 <style>
-:root{--green:#087b68;--green2:#21b56c;--ink:#202a42;--muted:#75858d;--bg:#f2f3ff;--card:#fff;--line:#e9eaf4;--red:#e6535c;--purple:#7756d8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
-.app{max-width:500px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:88px;box-shadow:0 0 35px #183b4810}
-.top{background:linear-gradient(115deg,#087b69 0%,#0b9d80 48%,#36bf75 100%);color:#fff;padding:17px 18px 29px;border-radius:0 0 27px 27px}
-.topline{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:.2px}
-.logo{height:38px;width:38px;border-radius:14px;background:#ffffff2b;display:grid;place-items:center;font-weight:900;box-shadow:inset 0 0 0 1px #ffffff35}
-.top-actions{display:flex;gap:8px}
-.circle{width:36px;height:36px;border-radius:50%;background:#ffffff26;color:#fff;font-size:17px;border:1px solid #ffffff35}
-.welcome{font-size:12px;opacity:.9;margin-top:20px}
-.userline{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
-.userline strong{font-size:17px}
-.pro{border:1px solid #ffffff70;background:#ffffff20;border-radius:20px;padding:5px 10px;font-size:11px}
-.content{padding:0 16px}
-.balance-card{margin-top:-15px;position:relative;background:linear-gradient(120deg,#0d796e,#23b66e);color:#fff;border-radius:22px;padding:19px;box-shadow:0 13px 25px #0c8c7130}
-.balance-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9}
-.live{font-size:10px;border:1px solid #ffffff70;border-radius:12px;padding:3px 8px}
-.amount{font-size:31px;font-weight:800;margin:9px 0 3px;letter-spacing:.2px}
-.sub{font-size:11px;opacity:.85}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:17px}
-.action{background:#ffffff20;color:#fff;border:1px solid #ffffff40;border-radius:11px;padding:10px 3px;font-size:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
-.stat,.panel{background:var(--card);border-radius:15px;padding:15px;box-shadow:0 4px 15px #25305c08}
-.stat span{display:block;color:var(--muted);font-size:10px}
-.stat b{display:block;font-size:17px;margin-top:4px}
-.green{color:var(--green)}
-.purple{color:var(--purple)}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:19px 2px 10px}
-.section-head h3{font-size:14px;margin:0}
-.link{background:none;color:var(--green);font-size:12px}
-.activity{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
-.activity:last-child{border:0}
-.ico{width:35px;height:35px;border-radius:12px;background:#e9f7f1;display:grid;place-items:center;color:var(--green);font-weight:800}
-.activity .detail{flex:1}
-.activity b{font-size:12px;display:block}
-.activity small{color:var(--muted);font-size:10px}
-.money{font-size:12px;font-weight:700}
-.positive{color:var(--green)}
-.negative{color:var(--red)}
-.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.quick{background:#fff;border-radius:15px;padding:13px 4px;text-align:center;color:var(--ink);font-size:10px;font-weight:650;box-shadow:0 4px 14px #25305c08}
-.quick i{display:block;font-style:normal;font-size:21px;margin-bottom:5px;color:#0a9a76}
-.notice{background:#fff8e8;border:1px solid #f7e5b6;color:#86601b;border-radius:13px;padding:11px;font-size:11px;line-height:1.5;margin:14px 0}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(500px,100%);background:#fff;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 5px calc(8px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -5px 20px #202a420d}
-.nav{background:none;color:#87959b;font-size:10px;padding:3px}
-.nav i{display:block;font-style:normal;font-size:20px;margin-bottom:2px}
-.nav.active{color:var(--green);font-weight:700}
-.page{display:none;padding:19px 16px}
-.page.active{display:block}
-.page h2{font-size:19px;font-weight:800;margin:0 0 5px}
-.muted{color:var(--muted);font-size:12px;margin:0 0 16px}
-.formcard{background:#fff;border-radius:17px;padding:16px;box-shadow:0 4px 16px #25305c08}
-.field{margin:13px 0}
-.field label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}
-.field input,.field select,.field textarea{width:100%;border:1px solid #e1e5ee;border-radius:12px;padding:12px;background:#fafbff;outline:none}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}
-.primary{width:100%;background:linear-gradient(100deg,#087b68,#23b66e);color:#fff;border-radius:13px;padding:13px;font-weight:700;margin-top:8px}
-.secondary{background:#eaf7f1;color:var(--green);border-radius:11px;padding:10px 12px;font-weight:650}
-.tabs{display:flex;gap:8px;margin:14px 0}
-.tab{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:11px;color:var(--muted)}
-.tab.active{background:#e8f7f0;color:var(--green);border-color:#c8ecda}
-.rowitem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
-.rowitem:last-child{border:0}
-.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#fff3d8;color:#a36b00}
-.profilehead{background:linear-gradient(115deg,#087b69,#36bf75);border-radius:18px;color:#fff;padding:18px;display:flex;gap:12px;align-items:center;margin-bottom:14px}
-.avatar{width:48px;height:48px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-size:22px}
-.menuitem{background:#fff;padding:14px;border-radius:13px;margin:8px 0;display:flex;justify-content:space-between;font-size:13px;box-shadow:0 3px 12px #25305c08}
+:root{--green:#07866f;--green2:#21b56c;--ink:#172b35;--muted:#75858d;--bg:#f4f7f8;--card:#fff;--line:#e8eef0;--red:#e6535c;--purple:#7957d5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{max-width:480px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:84px;box-shadow:0 0 35px #183b4810}
+.top{background:linear-gradient(120deg,#087b68,#20b66b);color:#fff;padding:18px 18px 25px;border-radius:0 0 25px 25px}
+.topline{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:.2px}
+.logo{height:38px;width:38px;border-radius:13px;background:#ffffff25;display:grid;place-items:center;font-weight:900;border:1px solid #ffffff55}
+.top-actions{display:flex;gap:8px}.circle{width:36px;height:36px;border-radius:50%;background:#ffffff25;color:white;font-size:17px}
+.welcome{font-size:13px;opacity:.9;margin-top:22px}.userline{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.userline strong{font-size:18px}
+.pro{border:1px solid #ffffff70;border-radius:20px;padding:5px 10px;font-size:11px}
+.content{padding:0 15px}.balance-card{margin-top:-12px;position:relative;background:linear-gradient(120deg,#126c64,#32b96e);color:#fff;border-radius:20px;padding:17px;box-shadow:0 12px 24px #087b6830}
+.balance-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:.9}.live{font-size:10px;border:1px solid #ffffff70;border-radius:12px;padding:3px 8px}
+.amount{font-size:28px;font-weight:800;margin:9px 0 3px}.sub{font-size:11px;opacity:.85}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.action{background:#ffffff25;color:#fff;border:1px solid #ffffff30;border-radius:11px;padding:9px 3px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:14px 0}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:17px;margin-top:4px}.green{color:var(--green)}.purple{color:var(--purple)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.section-head h3{font-size:15px;margin:0}.link{background:none;color:var(--green);font-size:12px}
+.activity{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.activity:last-child{border:0}.ico{width:35px;height:35px;border-radius:12px;background:#e9f7f1;display:grid;place-items:center;color:var(--green);font-weight:800}.activity .detail{flex:1}.activity b{font-size:12px;display:block}.activity small{color:var(--muted);font-size:10px}.money{font-size:12px;font-weight:700}.positive{color:var(--green)}.negative{color:var(--red)}
+.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.quick{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 4px;text-align:center;color:var(--ink);font-size:10px}.quick i{display:block;font-style:normal;font-size:20px;margin-bottom:5px}
+.notice{background:#fff8e8;border:1px solid #f7e5b6;color:#86601b;border-radius:12px;padding:11px;font-size:11px;line-height:1.5;margin:14px 0}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav{background:none;color:#87959b;font-size:10px;padding:3px}.nav i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}.nav.active{color:var(--green);font-weight:700}
+.page{display:none;padding:18px 15px}.page.active{display:block}.page h2{font-size:19px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;margin:0 0 16px}
+.formcard{background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5e8;border-radius:11px;padding:12px;background:#fff;outline:none}.field input:focus,.field select:focus{border-color:var(--green)}
+.primary{width:100%;background:linear-gradient(100deg,#087b68,#20b66b);color:#fff;border-radius:12px;padding:13px;font-weight:700;margin-top:8px}.secondary{background:#eaf7f1;color:var(--green);border-radius:10px;padding:10px 12px;font-weight:650}
+.tabs{display:flex;gap:8px;margin:14px 0}.tab{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 13px;font-size:11px;color:var(--muted)}.tab.active{background:#e8f7f0;color:var(--green);border-color:#c8ecda}
+.rowitem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.rowitem:last-child{border:0}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#fff3d8;color:#a36b00}
+.profilehead{background:linear-gradient(120deg,#087b68,#20b66b);border-radius:17px;color:#fff;padding:18px;display:flex;gap:12px;align-items:center;margin-bottom:14px}.avatar{width:48px;height:48px;border-radius:50%;background:#ffffff30;display:grid;place-items:center;font-size:22px}
+.menuitem{background:#fff;border:1px solid var(--line);padding:14px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;font-size:13px}
 .toast{position:fixed;left:50%;bottom:95px;transform:translateX(-50%);background:#173c35;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;display:none;z-index:10;max-width:90%;text-align:center}
 .empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:12px}
-.adminbtn{background:#ffffff30;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 10px;font-size:11px;display:none}
-.admin-card{background:#fff;border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 3px 12px #25305c08}
-.admin-actions{display:flex;gap:7px;margin-top:10px}
-.admin-actions button{flex:1;padding:9px;border-radius:9px;font-size:11px;font-weight:700}
-.approve{background:#e5f7ed;color:#087b4e}
-.reject{background:#fff0f0;color:#c43b43}
-.gateway-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.gateway-card{background:#fff;border-radius:15px;padding:13px;box-shadow:0 4px 15px #25305c08}
-.gateway-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}
-.gateway-logo{width:30px;height:30px;border-radius:10px;background:#f1eafa;color:#7c36a6;display:grid;place-items:center;font-weight:900}
-.gateway-status{font-size:10px;color:#87939c;margin-top:9px}
-.gateway-card button{margin-top:9px;width:100%;padding:8px;border-radius:9px;background:#edf8f2;color:#087b68;font-size:11px;font-weight:700}
-.vip-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.vip-plan{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 4px 14px #25305c08}
-.vip-plan .plan-name{font-weight:800;font-size:14px;color:#6045a8}
-.vip-plan .plan-price{font-size:20px;font-weight:850;margin:8px 0 3px}
-.vip-plan .plan-daily{font-size:12px;color:var(--green);font-weight:750}
-.vip-plan small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-.vip-plan button{width:100%;margin-top:10px;border:0;border-radius:10px;padding:9px;background:#eeeafa;color:#6045a8;font-weight:750;font-size:11px}
-@media(min-width:600px){
-  body{padding:20px 0}
-  .app{border-radius:25px;overflow:hidden;min-height:calc(100vh - 40px)}
-  .bottom{bottom:20px;border-radius:0 0 25px 25px}
-}
+.adminbtn{background:#ffffff30;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px 10px;font-size:11px;display:none}.admin-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.admin-actions{display:flex;gap:7px;margin-top:10px}.admin-actions button{flex:1;padding:9px;border-radius:9px;font-size:11px;font-weight:700}.approve{background:#e5f7ed;color:#087b4e}.reject{background:#fff0f0;color:#c43b43}
+@media(min-width:600px){body{padding:20px 0}.app{border-radius:25px;overflow:hidden;min-height:calc(100vh - 40px)}.bottom{bottom:20px;border-radius:0 0 25px 25px}}
+
+/* NovaPay refreshed wallet interface */
+:root{--green:#087b68;--green2:#21b56c;--bg:#f2f3ff;--line:#e9eaf4;--purple:#7756d8}
+body{background:#f2f3ff;color:#202a42}.app{background:#f2f3ff;max-width:500px}.top{background:linear-gradient(115deg,#087b69 0%,#0b9d80 48%,#36bf75 100%);padding:17px 18px 29px;border-radius:0 0 27px 27px}.brand{font-size:20px}.logo{border-radius:14px;background:#ffffff2b;box-shadow:inset 0 0 0 1px #ffffff35}.circle{background:#ffffff26;border:1px solid #ffffff35}.welcome{margin-top:20px;font-size:12px}.userline strong{font-size:17px}.pro{background:#ffffff20}.content{padding:0 16px}.balance-card{margin-top:-15px;background:linear-gradient(120deg,#0d796e,#23b66e);border-radius:22px;padding:19px;box-shadow:0 13px 25px #0c8c7130}.amount{font-size:31px;letter-spacing:.2px}.actions{grid-template-columns:repeat(4,1fr);gap:7px}.action{background:#ffffff20;border:1px solid #ffffff40;padding:10px 3px;font-size:10px}.stats{gap:10px;margin:14px 0}.stat{border:0;border-radius:15px;padding:15px;box-shadow:0 4px 15px #25305c08}.stat span{font-size:10px}.stat b{font-size:17px}.section-head{margin:19px 2px 10px}.section-head h3{font-size:14px}.quickgrid{gap:9px}.quick{border:0;box-shadow:0 4px 14px #25305c08;border-radius:15px;padding:13px 4px;font-weight:650}.quick i{color:#0a9a76;font-size:21px}.panel,.formcard{border:0;border-radius:17px;box-shadow:0 4px 16px #25305c08}.bottom{width:min(500px,100%);grid-template-columns:repeat(5,1fr);box-shadow:0 -5px 20px #202a420d;border:0;padding-top:9px}.nav{font-size:10px}.nav i{font-size:20px}.nav.active{color:#087b68}.page{padding:19px 16px}.page h2{font-size:19px;font-weight:800}.field input,.field select,.field textarea{border:1px solid #e1e5ee;background:#fafbff;border-radius:12px}.primary{background:linear-gradient(100deg,#087b68,#23b66e);border-radius:13px}.secondary{border-radius:11px}.menuitem{border:0;box-shadow:0 3px 12px #25305c08;border-radius:13px}.profilehead{background:linear-gradient(115deg,#087b69,#36bf75);border-radius:18px}.activity{padding:13px 0}.ico{border-radius:12px}.notice{border-radius:13px}.admin-card{border:0;box-shadow:0 3px 12px #25305c08;border-radius:14px}
+.gateway-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.gateway-card{background:#fff;border-radius:15px;padding:13px;box-shadow:0 4px 15px #25305c08}.gateway-brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px}.gateway-logo{width:30px;height:30px;border-radius:10px;background:#f1eafa;color:#7c36a6;display:grid;place-items:center;font-weight:900}.gateway-status{font-size:10px;color:#87939c;margin-top:9px}.gateway-card button{margin-top:9px;width:100%;padding:8px;border-radius:9px;background:#edf8f2;color:#087b68;font-size:11px;font-weight:700}
+
+
+.vip-plans{display:grid;grid-template-columns:1fr 1fr;gap:10px}.vip-plan{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 4px 14px #25305c08}.vip-plan .plan-name{font-weight:800;font-size:14px;color:#6045a8}.vip-plan .plan-price{font-size:20px;font-weight:850;margin:8px 0 3px}.vip-plan .plan-daily{font-size:12px;color:var(--green);font-weight:750}.vip-plan small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.vip-plan button{width:100%;margin-top:10px;border:0;border-radius:10px;padding:9px;background:#eeeafa;color:#6045a8;font-weight:750;font-size:11px}
+
 </style>
 </head>
 <body>
 
 <section id="authScreen" style="max-width:480px;min-height:100vh;margin:auto;padding:28px 20px;background:#f4f7f8;display:flex;flex-direction:column;justify-content:center">
-  <div style="text-align:center;margin-bottom:22px">
-    <div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(120deg,#087b68,#20b66b);color:white;display:grid;place-items:center;font-size:28px;font-weight:900;margin:auto">N</div>
-    <h1 style="margin:12px 0 4px">NovaPay</h1>
-    <p style="margin:0;color:#75858d;font-size:13px">আপনার অ্যাকাউন্টে প্রবেশ করুন</p>
-  </div>
+  <div style="text-align:center;margin-bottom:22px"><div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(120deg,#087b68,#20b66b);color:white;display:grid;place-items:center;font-size:28px;font-weight:900;margin:auto">N</div><h1 style="margin:12px 0 4px">NovaPay</h1><p style="margin:0;color:#75858d;font-size:13px">আপনার অ্যাকাউন্টে প্রবেশ করুন</p></div>
   <div class="formcard">
     <div class="field"><label>আপনার নাম (নতুন অ্যাকাউন্টে)</label><input id="authName" placeholder="পূর্ণ নাম"></div>
     <div class="field"><label>ইমেইল</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
     <div class="field"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড"></div>
-    <button class="primary" id="loginBtn">লগইন</button>
-    <button class="secondary" id="registerBtn" style="width:100%;margin-top:9px">নতুন অ্যাকাউন্ট খুলুন</button>
-    <button id="resetBtn" style="width:100%;margin-top:12px;background:none;color:#087b68;padding:8px">পাসওয়ার্ড ভুলে গেছেন?</button>
-    <p id="authMessage" style="font-size:12px;line-height:1.5;color:#b33;margin:10px 0 0"></p>
-  </div>
-  <p style="font-size:11px;line-height:1.5;color:#75858d;text-align:center;margin-top:15px">NovaPay বর্তমানে পরীক্ষামূলক ডেমো। এখানে বাস্তব টাকা জমা, উত্তোলন বা পেমেন্ট হয় না।</p>
+    <button class="primary" id="loginBtn">লগইন</button><button class="secondary" id="registerBtn" style="width:100%;margin-top:9px">নতুন অ্যাকাউন্ট খুলুন</button>
+    <button id="resetBtn" style="width:100%;margin-top:12px;background:none;color:#087b68;padding:8px">পাসওয়ার্ড ভুলে গেছেন?</button><p id="authMessage" style="font-size:12px;line-height:1.5;color:#b33;margin:10px 0 0"></p>
+  </div><p style="font-size:11px;line-height:1.5;color:#75858d;text-align:center;margin-top:15px">NovaPay বর্তমানে পরীক্ষামূলক ডেমো। এখানে বাস্তব টাকা জমা, উত্তোলন বা পেমেন্ট হয় না।</p>
+</section>
+<div class="app" id="mainApp" style="display:none">
+<header class="top">
+ <div class="topline"><div class="brand"><div class="logo">N</div>NovaPay</div><div class="top-actions"><button class="adminbtn" id="adminOpen" onclick="openAdmin()">Admin</button><button class="circle" onclick="toast('নোটিফিকেশন সেন্টার শিগগিরই যুক্ত হবে')">♧</button><button class="circle" onclick="showPage('profile')">♙</button></div></div>
+ <div class="welcome">স্বাগতম, NovaPay-তে</div><div class="userline"><strong id="welcomeName">নতুন সদস্য</strong><span class="pro">✦ BASIC</span></div>
+</header>
+<main>
+<section id="home" class="content page active" style="display:block;padding-top:0">
+ <div class="balance-card"><div class="balance-head"><span>▣ Main Balance</span><span class="live">● DEMO</span></div><div class="amount" id="balance">৳ ০.০০</div><div class="sub">আপনার ওয়ালেট ব্যালেন্স</div>
+ <div class="actions"><button class="action" onclick="showPage('deposit')">＋ Add Balance</button><button class="action" onclick="showPage('withdraw')">⇧ Withdraw</button><button class="action" onclick="showPage('gateway')">▣ Gateway</button><button class="action" onclick="showPage('insight')">♙ Users</button></div></div>
+ <div class="stats"><div class="stat"><span>Today Commission</span><b class="green" id="todayCommission">৳ ০.০০</b></div><div class="stat"><span>Total Commission</span><b class="purple" id="totalCommission">৳ ০.০০</b></div><div class="stat"><span>Today Deposit</span><b id="todayDeposit">৳ ০.০০</b></div><div class="stat"><span>Today Withdraw</span><b id="todayWithdraw">৳ ০.০০</b></div></div>
+ <div class="section-head"><h3>Quick Services</h3><button class="link" onclick="showPage('services')">See all ›</button></div>
+ <div class="quickgrid">
+  <button class="quick" onclick="showPage('deposit')"><i>＋</i>Deposit</button><button class="quick" onclick="showPage('withdraw')"><i>⇧</i>Withdraw</button><button class="quick" onclick="showPage('bonus')"><i>🎁</i>Bonus Task</button><button class="quick" onclick="showPage('kyc')"><i>🪪</i>KYC</button>
+  <button class="quick" onclick="showPage('gateway')"><i>▣</i>Gateway</button><button class="quick" onclick="showPage('commission')"><i>◈</i>Commission</button><button class="quick" onclick="showPage('profile')"><i>♙</i>Profile</button><button class="quick" onclick="showPage('support')"><i>☏</i>Support</button>
+ </div>
+ <div class="section-head"><h3>Live Activity</h3><button class="link" onclick="showPage('history')">See all ›</button></div>
+ <div class="panel" id="liveActivity"><div class="empty">এখনো কোনো লেনদেন নেই</div></div>
+ <div class="notice">⚠️ NovaPay বর্তমানে ডেমো প্রোটোটাইপ। এখানে বাস্তব টাকা পাঠাবেন না। ব্যালেন্স ও আবেদনগুলো পরীক্ষামূলক।</div>
 </section>
 
-<div class="app" id="mainApp" style="display:none">
-  <header class="top">
-    <div class="topline">
-      <div class="brand"><div class="logo">N</div>NovaPay</div>
-      <div class="top-actions">
-        <button class="adminbtn" id="adminOpen" onclick="openAdmin()">Admin</button>
-        <button class="circle" onclick="toast('নোটিফিকেশন সেন্টার শিগগিরই যুক্ত হবে')">♧</button>
-        <button class="circle" onclick="showPage('profile')">♙</button>
-      </div>
-    </div>
-    <div class="welcome">স্বাগতম, NovaPay-তে</div>
-    <div class="userline">
-      <strong id="welcomeName">নতুন সদস্য</strong>
-      <span class="pro" id="vipLevelBadge">✦ BASIC</span>
-    </div>
-  </header>
+<section id="deposit" class="page"><h2>ডিপোজিট / Add Balance</h2><p class="muted">ওয়ালেটে টাকা যোগ করার আবেদন</p><div class="formcard">
+ <div class="field"><label>পেমেন্ট পদ্ধতি</label><select id="depMethod"><option value="Nagad">নগদ</option><option value="bKash">বিকাশ</option><option value="Rocket">রকেট</option></select></div>
+ <div class="notice" style="margin:10px 0"><b>প্রদর্শিত নম্বর:</b> <span id="depositNumber">01880890459</span><button type="button" class="secondary" style="margin-left:8px;padding:5px 9px" id="copyDepositNumber">কপি</button><div style="font-size:11px;margin-top:6px">এটি বর্তমানে ডেমো প্রোটোটাইপ। বাস্তব টাকা পাঠাবেন না।</div></div>
+ <div class="field"><label>পরিমাণ (৳)</label><input id="depAmount" type="number" min="1" placeholder="যেমন 1000"></div>
+ <div class="field"><label>Transaction / Reference ID</label><input id="depRef" placeholder="রেফারেন্স আইডি"></div>
+ <button class="primary" onclick="submitRequest('deposit')">ডিপোজিট আবেদন জমা দিন</button></div><div class="notice">এটি শুধু ডেমো আবেদন। কোনো নম্বরে টাকা পাঠাবেন না। বাস্তব পেমেন্ট API এখনো সংযুক্ত নয়।</div></section>
 
-  <main>
-    <section id="home" class="content page active" style="display:block;padding-top:0">
-      <div class="balance-card">
-        <div class="balance-head"><span>▣ Main Balance</span><span class="live">● DEMO</span></div>
-        <div class="amount" id="balance">৳ ০.০০</div>
-        <div class="sub">আপনার ডেমো ওয়ালেট ব্যালেন্স</div>
-        <div class="actions">
-          <button class="action" onclick="showPage('deposit')">＋ Add Balance</button>
-          <button class="action" onclick="showPage('withdraw')">⇧ Withdraw</button>
-          <button class="action" onclick="showPage('gateway')">▣ Gateway</button>
-          <button class="action" onclick="showPage('insight')">♙ Users</button>
-        </div>
-      </div>
+<section id="withdraw" class="page"><h2>উত্তোলন / Withdraw</h2><p class="muted">উত্তোলনের আবেদন তৈরি করুন</p><div class="formcard">
+ <div class="field"><label>পদ্ধতি</label><select id="withMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></div>
+ <div class="field"><label>অ্যাকাউন্ট নম্বর</label><input id="withAccount" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
+ <div class="field"><label>পরিমাণ (৳)</label><input id="withAmount" type="number" min="1" placeholder="যেমন 500"></div>
+ <button class="primary" onclick="submitRequest('withdraw')">উত্তোলন আবেদন জমা দিন</button></div><div class="notice">ডেমো মোডে আবেদন জমা হবে, কিন্তু কোনো টাকা পাঠানো বা উত্তোলন হবে না।</div></section>
 
-      <div class="stats">
-        <div class="stat"><span>Today Commission</span><b class="green" id="todayCommission">৳ ০.০০</b></div>
-        <div class="stat"><span>Total Commission</span><b class="purple" id="totalCommission">৳ ০.০০</b></div>
-        <div class="stat"><span>Approved Deposit</span><b id="todayDeposit">৳ ০.০০</b></div>
-        <div class="stat"><span>Approved Withdraw</span><b id="todayWithdraw">৳ ০.০০</b></div>
-      </div>
+<section id="gateway" class="page"><h2>Gateway Management</h2><p class="muted">পেমেন্ট পদ্ধতির ডেমো তালিকা</p><div class="notice">এখানে দেখানো Gateway কেবল UI ডেমো। কোনো পেমেন্ট নম্বরে টাকা পাঠাবেন না; কোনো Gateway API সংযুক্ত নেই।</div><h3 style="font-size:14px">bKash</h3><div class="gateway-grid"><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">bK</span>PERSONAL</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('bKash ডেমো গেটওয়ে')">Details</button></div><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">bK</span>AGENT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('bKash ডেমো গেটওয়ে')">Details</button></div><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">bK</span>MERCHANT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('bKash ডেমো গেটওয়ে')">Details</button></div></div><h3 style="font-size:14px;margin-top:18px">Nagad</h3><div class="gateway-grid"><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">N</span>PERSONAL</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Nagad ডেমো গেটওয়ে')">Details</button></div><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">N</span>AGENT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Nagad ডেমো গেটওয়ে')">Details</button></div><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">N</span>MERCHANT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Nagad ডেমো গেটওয়ে')">Details</button></div></div><h3 style="font-size:14px;margin-top:18px">Rocket</h3><div class="gateway-grid"><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">R</span>PERSONAL</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Rocket ডেমো গেটওয়ে')">Details</button></div><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">R</span>AGENT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Rocket ডেমো গেটওয়ে')">Details</button></div><div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">R</span>MERCHANT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Rocket ডেমো গেটওয়ে')">Details</button></div></div></section>
 
-      <div class="section-head"><h3>Quick Services</h3><button class="link" onclick="showPage('services')">See all ›</button></div>
-      <div class="quickgrid">
-        <button class="quick" onclick="showPage('deposit')"><i>＋</i>Deposit</button>
-        <button class="quick" onclick="showPage('withdraw')"><i>⇧</i>Withdraw</button>
-        <button class="quick" onclick="showPage('bonus')"><i>🎁</i>Bonus Task</button>
-        <button class="quick" onclick="showPage('kyc')"><i>🪪</i>KYC</button>
-        <button class="quick" onclick="showPage('gateway')"><i>▣</i>Gateway</button>
-        <button class="quick" onclick="showPage('commission')"><i>◈</i>Commission</button>
-        <button class="quick" onclick="showPage('profile')"><i>♙</i>Profile</button>
-        <button class="quick" onclick="showPage('support')"><i>☏</i>Support</button>
-      </div>
+<section id="history" class="page"><h2>Transaction History</h2><p class="muted">আপনার আবেদন ও লেনদেনের তালিকা</p><div class="tabs"><button class="tab active" onclick="filterHistory('all',this)">সব</button><button class="tab" onclick="filterHistory('deposit',this)">Deposit</button><button class="tab" onclick="filterHistory('withdraw',this)">Withdraw</button></div><div class="panel" id="historyList"><div class="empty">কোনো রেকর্ড নেই</div></div></section>
 
-      <div class="section-head"><h3>Live Activity</h3><button class="link" onclick="showPage('history')">See all ›</button></div>
-      <div class="panel" id="liveActivity"><div class="empty">এখনো কোনো লেনদেন নেই</div></div>
-      <div class="notice">⚠️ NovaPay বর্তমানে ডেমো প্রোটোটাইপ। এখানে বাস্তব টাকা পাঠাবেন না। ব্যালেন্স ও আবেদনগুলো পরীক্ষামূলক।</div>
-    </section>
+<section id="kyc" class="page"><h2>KYC Verification</h2><p class="muted">পরিচয় যাচাইয়ের তথ্য দিন। অনুমোদন অ্যাডমিনের মাধ্যমে হবে।</p><div class="formcard">
+ <div class="field"><label>পূর্ণ নাম</label><input id="kycName" placeholder="NID অনুযায়ী নাম"></div><div class="field"><label>মোবাইল নম্বর</label><input id="kycPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div><div class="field"><label>NID নম্বর</label><input id="kycNid" placeholder="NID নম্বর"></div><div class="field"><label>NID ছবি (সামনের অংশ)</label><input id="kycFront" type="file" accept="image/*"></div><div class="field"><label>NID ছবি (পেছনের অংশ)</label><input id="kycBack" type="file" accept="image/*"></div><button class="primary" onclick="toast('ডেমো: KYC ফর্ম প্রস্তুত। নিরাপদ সার্ভার যুক্ত হলে জমা হবে।')">KYC আবেদন জমা দিন</button></div><div class="notice">এই প্রোটোটাইপে পরিচয়পত্র আপলোড সার্ভারে সংরক্ষিত হয় না। বাস্তব KYC চালুর আগে এনক্রিপ্টেড স্টোরেজ ও সম্মতি ব্যবস্থা লাগবে।</div></section>
 
-    <section id="deposit" class="page">
-      <h2>ডিপোজিট / Add Balance</h2>
-      <p class="muted">ওয়ালেটে ডেমো ব্যালেন্স যোগ করার আবেদন</p>
-      <div class="formcard">
-        <div class="field">
-          <label>পেমেন্ট পদ্ধতি</label>
-          <select id="depMethod"><option value="Nagad">নগদ</option><option value="bKash">বিকাশ</option><option value="Rocket">রকেট</option></select>
-        </div>
-        <div class="notice" style="margin:10px 0">
-          <b>প্রদর্শিত নম্বর:</b> <span id="depositNumber">01880890459</span>
-          <button type="button" class="secondary" style="margin-left:8px;padding:5px 9px" id="copyDepositNumber">কপি</button>
-          <div style="font-size:11px;margin-top:6px">এটি বর্তমানে ডেমো প্রোটোটাইপ। বাস্তব টাকা পাঠাবেন না।</div>
-        </div>
-        <div class="field"><label>পরিমাণ (৳)</label><input id="depAmount" type="number" min="1" placeholder="যেমন 1000"></div>
-        <div class="field"><label>Transaction / Reference ID</label><input id="depRef" placeholder="রেফারেন্স আইডি"></div>
-        <button class="primary" onclick="submitRequest('deposit')">ডিপোজিট আবেদন জমা দিন</button>
-      </div>
-      <div class="notice">এটি শুধু ডেমো আবেদন। কোনো নম্বরে টাকা পাঠাবেন না। বাস্তব পেমেন্ট API এখনো সংযুক্ত নয়।</div>
-    </section>
+<section id="bonus" class="page"><h2>Bonus Task</h2><p class="muted">বোনাস ও রিওয়ার্ড</p><div class="panel"><div class="rowitem"><span>নতুন সদস্য বোনাস</span><span class="pill">শিগগিরই</span></div><div class="rowitem"><span>দৈনিক চেক-ইন</span><button class="secondary" onclick="toast('ডেমো: দৈনিক রিওয়ার্ড এখনো সক্রিয় নয়')">Check in</button></div><div class="rowitem"><span>রেফারেল রিওয়ার্ড</span><span class="pill">শিগগিরই</span></div></div></section>
 
-    <section id="withdraw" class="page">
-      <h2>উত্তোলন / Withdraw</h2>
-      <p class="muted">উত্তোলনের ডেমো আবেদন তৈরি করুন</p>
-      <div class="formcard">
-        <div class="field"><label>পদ্ধতি</label><select id="withMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></div>
-        <div class="field"><label>অ্যাকাউন্ট নম্বর</label><input id="withAccount" inputmode="numeric" placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label>পরিমাণ (৳)</label><input id="withAmount" type="number" min="1" placeholder="যেমন 500"></div>
-        <button class="primary" onclick="submitRequest('withdraw')">উত্তোলন আবেদন জমা দিন</button>
-      </div>
-      <div class="notice">ডেমো মোডে আবেদন জমা হবে, কিন্তু কোনো বাস্তব টাকা পাঠানো বা উত্তোলন হবে না।</div>
-    </section>
+<section id="commission" class="page"><h2>Commission</h2><p class="muted">কমিশন সারাংশ</p><div class="stats"><div class="stat"><span>আজকের কমিশন</span><b class="green">৳ ০.০০</b></div><div class="stat"><span>মোট কমিশন</span><b class="purple">৳ ০.০০</b></div></div><div class="notice">কমিশন নীতি ও হিসাব অ্যাডমিন সেটিংস থেকে নির্ধারিত হবে।</div></section>
 
-    <section id="gateway" class="page">
-      <h2>Gateway Management</h2>
-      <p class="muted">পেমেন্ট পদ্ধতির ডেমো তালিকা</p>
-      <div class="notice">এখানে দেখানো Gateway কেবল UI ডেমো। কোনো পেমেন্ট নম্বরে টাকা পাঠাবেন না; কোনো Gateway API সংযুক্ত নেই।</div>
-      <h3 style="font-size:14px">bKash</h3>
-      <div class="gateway-grid">
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">bK</span>PERSONAL</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('bKash ডেমো গেটওয়ে')">Details</button></div>
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">bK</span>AGENT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('bKash ডেমো গেটওয়ে')">Details</button></div>
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">bK</span>MERCHANT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('bKash ডেমো গেটওয়ে')">Details</button></div>
-      </div>
-      <h3 style="font-size:14px;margin-top:18px">Nagad</h3>
-      <div class="gateway-grid">
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">N</span>PERSONAL</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Nagad ডেমো গেটওয়ে')">Details</button></div>
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">N</span>AGENT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Nagad ডেমো গেটওয়ে')">Details</button></div>
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">N</span>MERCHANT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Nagad ডেমো গেটওয়ে')">Details</button></div>
-      </div>
-      <h3 style="font-size:14px;margin-top:18px">Rocket</h3>
-      <div class="gateway-grid">
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">R</span>PERSONAL</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Rocket ডেমো গেটওয়ে')">Details</button></div>
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">R</span>AGENT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Rocket ডেমো গেটওয়ে')">Details</button></div>
-        <div class="gateway-card"><div class="gateway-brand"><span class="gateway-logo">R</span>MERCHANT</div><div class="gateway-status">● Demo / Inactive</div><button onclick="toast('Rocket ডেমো গেটওয়ে')">Details</button></div>
-      </div>
-    </section>
+<section id="services" class="page"><h2>All Services</h2><p class="muted">NovaPay-এর সেবা</p><div class="menuitem" onclick="showPage('deposit')">＋ ডিপোজিট <span>›</span></div><div class="menuitem" onclick="showPage('withdraw')">⇧ উত্তোলন <span>›</span></div><div class="menuitem" onclick="showPage('kyc')">🪪 KYC Verification <span>›</span></div><div class="menuitem" onclick="showPage('bonus')">🎁 Bonus Task <span>›</span></div><div class="menuitem" onclick="showPage('commission')">◈ Commission <span>›</span></div><div class="menuitem" onclick="showPage('history')">▤ Transaction History <span>›</span></div></section>
 
-    <section id="history" class="page">
-      <h2>Transaction History</h2>
-      <p class="muted">আপনার আবেদন ও লেনদেনের তালিকা</p>
-      <div class="tabs">
-        <button class="tab active" onclick="filterHistory('all',this)">সব</button>
-        <button class="tab" onclick="filterHistory('deposit',this)">Deposit</button>
-        <button class="tab" onclick="filterHistory('withdraw',this)">Withdraw</button>
-      </div>
-      <div class="panel" id="historyList"><div class="empty">কোনো রেকর্ড নেই</div></div>
-    </section>
+<section id="vip" class="page"><h2>♛ NovaPay VIP Club</h2><p class="muted">VIP প্ল্যানসমূহ — সম্পূর্ণ ডেমো</p>
+<div class="profilehead" style="background:linear-gradient(120deg,#283b72,#8064d8)"><div class="avatar">♛</div><div style="flex:1"><b>NovaPay VIP Plans</b><div style="font-size:11px;opacity:.9;margin-top:4px">আপনার ডেমো ওয়ালেট ব্যালেন্স</div></div><span class="pill" id="vipBalance">৳০</span></div>
+<div class="notice">শুধু পরীক্ষামূলক ডেমো। কোনো বাস্তব বিনিয়োগ, দৈনিক আয়, লাভ বা টাকা উত্তোলনের নিশ্চয়তা নেই। পর্যাপ্ত ডেমো ব্যালেন্স থাকলে “এখনই কিনুন” চাপলে ডেমো ব্যালেন্স কেটে VIP চালু হবে। দৈনিক ডেমো ক্রেডিট স্বয়ংক্রিয়ভাবে যোগ হয় না।</div>
+<div class="section-head"><h3>১০টি VIP ডেমো প্ল্যান</h3></div><div id="vipPlanList" class="vip-plans"></div>
+<div class="section-head"><h3>আমার ডেমো VIP প্ল্যান</h3></div><div class="panel" id="vipActivePlans"><div class="empty">এখনো কোনো VIP কেনা হয়নি।</div></div>
+<div class="section-head"><h3>VIP লেভেল ও সুবিধা</h3></div><div class="panel"><div class="rowitem"><span>🥉 BASIC</span><b>৳০+</b></div><div class="rowitem"><span>🥈 SILVER</span><b>৳৫,০০০+</b></div><div class="rowitem"><span>🥇 GOLD</span><b>৳২০,০০০+</b></div><div class="rowitem"><span>💎 DIAMOND</span><b>৳৫০,০০০+</b></div></div>
+</section>
+<section id="insight" class="page"><h2>Insight</h2><p class="muted">আপনার অ্যাকাউন্টের সারাংশ</p><div class="stats"><div class="stat"><span>Wallet Balance</span><b id="insightBalance" class="green">৳ ০.০০</b></div><div class="stat"><span>Total Requests</span><b id="insightRequests">০</b></div><div class="stat"><span>Deposit Requests</span><b id="insightDeposits">০</b></div><div class="stat"><span>Withdraw Requests</span><b id="insightWithdrawals">০</b></div></div><div class="panel"><div class="section-head"><h3>Account Activity</h3></div><div id="insightActivity" class="empty">এখনো কোনো কার্যক্রম নেই</div></div></section>
 
-    <section id="kyc" class="page">
-      <h2>KYC Verification</h2>
-      <p class="muted">পরিচয় যাচাইয়ের তথ্য দিন। অনুমোদন অ্যাডমিনের মাধ্যমে হবে।</p>
-      <div class="formcard">
-        <div class="field"><label>পূর্ণ নাম</label><input id="kycName" placeholder="NID অনুযায়ী নাম"></div>
-        <div class="field"><label>মোবাইল নম্বর</label><input id="kycPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
-        <div class="field"><label>NID নম্বর</label><input id="kycNid" placeholder="NID নম্বর"></div>
-        <div class="field"><label>NID ছবি (সামনের অংশ)</label><input id="kycFront" type="file" accept="image/*"></div>
-        <div class="field"><label>NID ছবি (পেছনের অংশ)</label><input id="kycBack" type="file" accept="image/*"></div>
-        <button class="primary" onclick="toast('ডেমো: KYC ফর্ম প্রস্তুত। নিরাপদ সার্ভার যুক্ত হলে জমা হবে।')">KYC আবেদন জমা দিন</button>
-      </div>
-      <div class="notice">এই প্রোটোটাইপে পরিচয়পত্র আপলোড সার্ভারে সংরক্ষিত হয় না। বাস্তব KYC চালুর আগে এনক্রিপ্টেড স্টোরেজ ও সম্মতি ব্যবস্থা লাগবে।</div>
-    </section>
+<section id="profile" class="page"><h2>My Profile</h2><p class="muted">আপনার অ্যাকাউন্টের তথ্য</p><div class="profilehead"><div class="avatar">♙</div><div><b id="profileName">নতুন সদস্য</b><div style="font-size:11px;opacity:.85">NovaPay Member</div></div></div><div class="formcard"><div class="field"><label>আপনার নাম</label><input id="nameInput" placeholder="আপনার নাম"></div><div class="field"><label>ইমেইল (ঐচ্ছিক)</label><input id="emailInput" type="email" placeholder="name@example.com"></div><button class="primary" onclick="saveProfile()">প্রোফাইল সংরক্ষণ করুন</button></div><div class="menuitem" onclick="showPage('kyc')">KYC Verification <span>›</span></div><div class="menuitem" onclick="showPage('support')">Help & Support <span>›</span></div><button class="secondary" style="width:100%;margin-top:12px" onclick="logout()">লগআউট</button></section>
 
-    <section id="bonus" class="page">
-      <h2>Bonus Task</h2>
-      <p class="muted">বোনাস ও রিওয়ার্ড</p>
-      <div class="panel">
-        <div class="rowitem"><span>নতুন সদস্য বোনাস</span><span class="pill">শিগগিরই</span></div>
-        <div class="rowitem"><span>দৈনিক চেক-ইন</span><button class="secondary"
+<section id="support" class="page"><h2>Help & Support</h2><p class="muted">NovaPay সহায়তা কেন্দ্র</p><div class="formcard"><div class="field"><label>বিষয়</label><select><option>অ্যাকাউন্ট সহায়তা</option><option>ডিপোজিট সংক্রান্ত</option><option>উত্তোলন সংক্রান্ত</option><option>অন্যান্য</option></select></div><div class="field"><label>আপনার বার্তা</label><textarea rows="4" placeholder="আপনার সমস্যাটি লিখুন"></textarea></div><button class="primary" onclick="toast('সাপোর্ট ব্যবস্থা ব্যাকএন্ড যুক্ত হলে চালু হবে')">বার্তা পাঠান</button></div></section>
+
+<section id="adminPage" class="page"><h2>NovaPay Admin Panel</h2><p class="muted">শুধু অনুমোদিত অ্যাডমিনের জন্য আবেদন ও সদস্য ব্যবস্থাপনা</p><div class="stats"><div class="stat"><span>মোট সদস্য</span><b id="adminUsersCount">—</b></div><div class="stat"><span>মোট আবেদন</span><b id="adminReqCount">—</b></div><div class="stat"><span>অপেক্ষমাণ</span><b id="adminPendingCount">—</b></div><div class="stat"><span>মোট ডেমো আবেদন</span><b id="adminAmount">৳ ০</b></div></div><button class="secondary" onclick="refreshAdmin()">তথ্য রিফ্রেশ করুন</button><div class="section-head"><h3>＋ ডিপোজিট আবেদন</h3></div><div id="adminDepositRequests"><div class="empty">তথ্য লোড করুন</div></div><div class="section-head"><h3>⇧ উত্তোলন আবেদন</h3></div><div id="adminWithdrawRequests"><div class="empty">তথ্য লোড করুন</div></div><div class="section-head"><h3>সদস্য তালিকা</h3></div><div id="adminUsers"><div class="empty">তথ্য লোড করুন</div></div><div class="notice">এটি ডেমো প্রশাসনিক প্যানেল। ডিপোজিট অনুমোদনে ডেমো ব্যালেন্স যোগ হয় এবং উত্তোলন অনুমোদনে ডেমো ব্যালেন্স কাটা হয়। Reject করলে ব্যালেন্স বদলায় না। বাস্তব টাকা লেনদেন হয় না।</div><button class="secondary" onclick="showPage('home')">← ড্যাশবোর্ডে ফিরুন</button></section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-page="home" onclick="showPage('home',this)"><i>⌂</i>Home</button><button class="nav" data-page="history" onclick="showPage('history',this)"><i>▤</i>History</button><button class="nav" data-page="vip" onclick="showPage('vip',this)"><i>♛</i>VIP</button><button class="nav" data-page="insight" onclick="showPage('insight',this)"><i>▥</i>Insight</button><button class="nav" data-page="profile" onclick="showPage('profile',this)"><i>♙</i>Account</button>
+</nav><div class="toast" id="toast"></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection, query, where, orderBy, onSnapshot, serverTimestamp, getDocs, updateDoc, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBKSr93VoHdvL22kTw9C2HnGCC-Y06MoZA",authDomain:"novapay-2a746.firebaseapp.com",projectId:"novapay-2a746",storageBucket:"novapay-2a746.firebasestorage.app",messagingSenderId:"607031792751",appId:"1:607031792751:web:cd0c82b63ea16e340be99a",measurementId:"G-88PCVT0JT9"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+$("copyDepositNumber").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("01880890459");toast("নম্বর কপি হয়েছে");}catch(e){toast("নম্বরটি হাতে কপি করুন: 01880890459");}});
+const money=n=>"৳ "+Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+let currentUser=null,stopItems=null,stopUser=null,stopVIP=null,isAdminUser=false,state={name:"সদস্য",email:"",balance:0,items:[],vipPlans:[]};
+function msg(s,ok=false){$("authMessage").textContent=s;$("authMessage").style.color=ok?"#087b68":"#b33"}
+function err(e){const m={"auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে—লগইন করুন।","auth/invalid-email":"ইমেইল ঠিক নয়।","auth/weak-password":"কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।","auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড সঠিক নয়.","permission-denied":"Firestore Rules অনুমতি দিচ্ছে না।"};return m[e.code]||e.message||"আবার চেষ্টা করুন।"}
+$("loginBtn").onclick=async()=>{let e=$("authEmail").value.trim(),p=$("authPassword").value;if(!e||!p)return msg("ইমেইল ও পাসওয়ার্ড লিখুন।");try{await signInWithEmailAndPassword(auth,e,p);msg("লগইন সফল।",true)}catch(x){msg(err(x))}};
+$("registerBtn").onclick=async()=>{let n=$("authName").value.trim(),e=$("authEmail").value.trim(),p=$("authPassword").value;if(!n)return msg("নতুন অ্যাকাউন্টের জন্য নাম লিখুন।");if(!e||p.length<6)return msg("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");try{let c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});await setDoc(doc(db,"users",c.user.uid),{uid:c.user.uid,name:n,email:e,createdAt:serverTimestamp(),accountStatus:"active"});msg("অ্যাকাউন্ট তৈরি হয়েছে।",true)}catch(x){msg(err(x))}};
+$("resetBtn").onclick=async()=>{let e=$("authEmail").value.trim();if(!e)return msg("আগে ইমেইল লিখুন।");try{await sendPasswordResetEmail(auth,e);msg("রিসেট লিংক ইমেইলে পাঠানো হয়েছে।",true)}catch(x){msg(err(x))}};
+window.logout=()=>signOut(auth);
+window.toast=s=>{let t=$("toast");t.textContent=s;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2800)};
+window.showPage=id=>{document.querySelectorAll(".page").forEach(p=>{p.classList.remove("active");p.style.display="none"});let p=$(id);if(p){p.classList.add("active");p.style.display="block"}document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})};
+function render(items){let h=items.length?items.map(x=>`<div class="activity"><div class="ico">${x.type==="deposit"?"↙":"↗"}</div><div class="detail"><b>${x.type==="deposit"?"Deposit":"Withdraw"} · ${safe(x.method)}</b><small>${x.date} · ${safe(x.status)}</small></div><div class="money ${x.type==="deposit"?"positive":"negative"}">${x.type==="deposit"?"+":"−"}${money(x.amount)}</div></div>`).join(""):'<div class="empty">এখনো কোনো আবেদন নেই</div>';$("historyList").innerHTML=h;$("liveActivity").innerHTML=h}
+function safe(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const vipPlans=Array.from({length:10},(_,i)=>({id:i+1,price:(i+1)*1000,daily:(i+1)*200,days:60}));
+function renderVIPPlans(){const box=$("vipPlanList");if(!box)return;box.innerHTML=vipPlans.map(p=>`<div class="vip-plan"><div class="plan-name">♛ VIP ${p.id}</div><div class="plan-price">${money(p.price)}</div><div class="plan-daily">ডেমো প্রদর্শন: ${money(p.daily)} / দিন</div><small>মেয়াদ: ${p.days} দিন</small><button type="button" onclick="buyVIP(${p.id})">এখনই কিনুন</button></div>`).join("");}
+function renderMyVIP(){const box=$("vipActivePlans");if(!box)return;const plans=state.vipPlans||[];box.innerHTML=plans.length?plans.map(p=>{const start=p.createdAt?.toDate?p.createdAt.toDate():null;const end=start?new Date(start.getTime()+Number(p.days||60)*86400000):null;const active=end&&end.getTime()>Date.now();return `<div class="rowitem" style="display:block"><b>♛ VIP ${Number(p.planId)||0} · ${money(p.amount)}</b><div style="font-size:12px;color:var(--muted);margin-top:5px">${active?'চালু':'মেয়াদ শেষ'} · মেয়াদ ${Number(p.days||60)} দিন</div><div style="font-size:12px;color:var(--green)">দৈনিক ডেমো প্রদর্শন: ${money(p.dailyDemo)}</div>${end?`<small>মেয়াদ শেষ: ${end.toLocaleDateString('bn-BD')}</small>`:'<small>সময় লোড হচ্ছে</small>'}</div>`}).join(""):'<div class="empty">এখনো কোনো VIP কেনা হয়নি।</div>'}
+window.buyVIP=async id=>{if(!currentUser)return toast("আগে লগইন করুন।");const p=vipPlans.find(x=>x.id===Number(id));if(!p)return toast("প্ল্যান পাওয়া যায়নি।");if(!confirm(`VIP ${p.id} কিনবেন? আপনার ডেমো ব্যালেন্স থেকে ${money(p.price)} কাটা হবে। এটি বাস্তব টাকা নয়।`))return;try{const userRef=doc(db,"users",currentUser.uid),purchaseRef=doc(collection(db,"vipPurchases"));await runTransaction(db,async tx=>{const us=await tx.get(userRef);if(!us.exists())throw new Error("সদস্য অ্যাকাউন্ট পাওয়া যায়নি।");const balance=Number(us.data().demoBalance||0);if(balance<p.price)throw new Error("পর্যাপ্ত ডেমো ব্যালেন্স নেই।");tx.update(userRef,{demoBalance:balance-p.price,lastVipPurchaseId:purchaseRef.id});tx.set(purchaseRef,{purchaseId:purchaseRef.id,uid:currentUser.uid,planId:p.id,amount:p.price,dailyDemo:p.daily,days:p.days,status:"active",createdAt:serverTimestamp()});});toast(`VIP ${p.id} ডেমো প্ল্যান চালু হয়েছে। ${money(p.price)} ডেমো ব্যালেন্স কাটা হয়েছে।`)}catch(e){toast(err(e))}};
+function updateVIP(){const total=state.items.filter(x=>x.type==="deposit"&&x.status==="approved").reduce((a,x)=>a+Number(x.amount||0),0);const tiers=[{name:"BASIC",min:0,next:5000},{name:"SILVER",min:5000,next:20000},{name:"GOLD",min:20000,next:50000},{name:"DIAMOND",min:50000,next:50000}];let i=total>=50000?3:total>=20000?2:total>=5000?1:0,t=tiers[i],n=tiers[i+1];$("vipLevelName").textContent=t.name+" MEMBER";$("vipLevelBadge").textContent=t.name;$("vipTotal").textContent=money(total);$("vipPoints").textContent=Math.floor(total/100).toLocaleString("bn-BD")+" XP";$("vipNext").textContent=n?n.name:"MAX LEVEL";let pct=n?Math.max(0,Math.min(100,(total-t.min)/(n.min-t.min)*100)):100;$("vipProgress").style.width=pct+"%";$("vipProgressText").textContent=n?"পরবর্তী "+n.name+" লেভেলে যেতে আরও "+money(Math.max(0,n.min-total))+" ডেমো ডিপোজিট প্রয়োজন":"অভিনন্দন! আপনি সর্বোচ্চ VIP লেভেলে আছেন।"}
+function update(){ if($("vipBalance"))$("vipBalance").textContent=money(state.balance);renderMyVIP();$("balance").textContent=money(state.balance);$("welcomeName").textContent=state.name;$("profileName").textContent=state.name;$("nameInput").value=state.name;$("emailInput").value=state.email; $("todayDeposit").textContent=money(state.items.filter(x=>x.type==="deposit").reduce((a,x)=>a+Number(x.amount),0));$("todayWithdraw").textContent=money(state.items.filter(x=>x.type==="withdraw").reduce((a,x)=>a+Number(x.amount),0));render(state.items);updateVIP();if($("insightBalance"))$("insightBalance").textContent=money(state.balance);if($("insightRequests"))$("insightRequests").textContent=state.items.length.toLocaleString("bn-BD");if($("insightDeposits"))$("insightDeposits").textContent=state.items.filter(x=>x.type==="deposit").length.toLocaleString("bn-BD");if($("insightWithdrawals"))$("insightWithdrawals").textContent=state.items.filter(x=>x.type==="withdraw").length.toLocaleString("bn-BD");if($("insightActivity"))$("insightActivity").innerHTML=state.items.length?state.items.slice(0,5).map(x=>`<div class="rowitem"><span>${x.type==="deposit"?"Deposit":"Withdraw"} · ${safe(x.status)}</span><b>${money(x.amount)}</b></div>`).join(""): 'এখনো কোনো কার্যক্রম নেই'}
+
+renderVIPPlans();
+window.openAdmin=async()=>{if(!isAdminUser)return toast("আপনার Admin অনুমতি নেই।");showPage("adminPage");await refreshAdmin()};
+window.refreshAdmin=async()=>{if(!isAdminUser||!currentUser)return toast("Admin অনুমতি যাচাই হয়নি।");const depBox=$("adminDepositRequests"),wdBox=$("adminWithdrawRequests"),usersBox=$("adminUsers");[depBox,wdBox,usersBox].forEach(b=>b.innerHTML='<div class="empty">লোড হচ্ছে...</div>');try{const [rs,us]=await Promise.all([getDocs(collection(db,"requests")),getDocs(collection(db,"users"))]);const reqs=rs.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));const deposits=reqs.filter(x=>x.type==="deposit"),withdrawals=reqs.filter(x=>x.type==="withdraw");const users=us.docs.map(d=>({id:d.id,...d.data()}));$("adminUsersCount").textContent=users.length;$("adminReqCount").textContent=reqs.length;$("adminPendingCount").textContent=reqs.filter(x=>x.status==="pending").length;$("adminAmount").textContent=money(reqs.reduce((n,x)=>n+Number(x.amount||0),0));const renderReqs=(arr,empty)=>arr.length?arr.map(x=>`<div class="admin-card"><b>${x.type==="deposit"?"ডিপোজিট":"উত্তোলন"} · ${safe(x.method||"")}</b><div style="font-size:13px;margin:6px 0">${money(x.amount)} · ${safe(x.status||"pending")}</div><small style="color:var(--muted)">UID: ${safe(x.uid)}<br>রেফারেন্স/অ্যাকাউন্ট: ${safe(x.reference||"")}</small>${x.status==="pending"?`<div class="admin-actions"><button class="approve" onclick="setRequestStatus('${x.id}','approved')">Approve</button><button class="reject" onclick="setRequestStatus('${x.id}','rejected')">Reject</button></div>`:""}</div>`).join(""):`<div class="empty">${empty}</div>`;depBox.innerHTML=renderReqs(deposits,"কোনো ডিপোজিট আবেদন নেই");wdBox.innerHTML=renderReqs(withdrawals,"কোনো উত্তোলন আবেদন নেই");usersBox.innerHTML=users.length?users.map(u=>`<div class="admin-card"><b>${safe(u.name||"নাম নেই")}</b><div style="font-size:11px;color:var(--muted);margin-top:5px">${safe(u.email||"")}<br>UID: ${safe(u.uid||u.id)}<br>অবস্থা: ${safe(u.accountStatus||"active")}</div></div>`).join(""):'<div class="empty">কোনো সদস্য নেই</div>';}catch(e){[depBox,wdBox].forEach(b=>b.innerHTML='<div class="empty">তথ্য লোড হয়নি: '+safe(err(e))+'</div>');toast(err(e))}};
+window.setRequestStatus=async(id,status)=>{
+ if(!isAdminUser||!currentUser)return toast("Admin অনুমতি নেই।");
+ if(!["approved","rejected"].includes(status))return;
+ if(!confirm(status==="approved"?"আবেদনটি অনুমোদন করবেন? ডিপোজিট হলে ডেমো ব্যালেন্স যোগ হবে, উত্তোলন হলে ডেমো ব্যালেন্স থেকে কাটা হবে।":"আবেদনটি বাতিল করবেন? কোনো ডেমো ব্যালেন্স পরিবর্তন হবে না।"))return;
+ try{
+  await runTransaction(db,async tx=>{
+   const requestRef=doc(db,"requests",id),requestSnap=await tx.get(requestRef);
+   if(!requestSnap.exists())throw new Error("আবেদন পাওয়া যায়নি।");
+   const req=requestSnap.data();
+   if(req.status!=="pending")throw new Error("এই আবেদন আগে থেকেই প্রক্রিয়া করা হয়েছে।");
+   if(status==="approved"&&(req.type==="deposit"||req.type==="withdraw")){
+    const userRef=doc(db,"users",req.uid),userSnap=await tx.get(userRef);
+    if(!userSnap.exists())throw new Error("সদস্যের অ্যাকাউন্ট পাওয়া যায়নি।");
+    const oldBalance=Number(userSnap.data().demoBalance||0),amount=Number(req.amount||0);
+    if(!Number.isFinite(amount)||amount<=0)throw new Error("আবেদনের পরিমাণ সঠিক নয়।");
+    if(req.type==="deposit"){
+     tx.update(userRef,{demoBalance:oldBalance+amount});
+    }else{
+     if(oldBalance<amount)throw new Error("সদস্যের পর্যাপ্ত ডেমো ব্যালেন্স নেই।");
+     tx.update(userRef,{demoBalance:oldBalance-amount});
+    }
+   }
+   tx.update(requestRef,{status,reviewedAt:serverTimestamp()});
+  });
+  toast(status==="approved"?"অনুমোদন হয়েছে; ডেমো ব্যালেন্স আপডেট হয়েছে।":"আবেদন বাতিল হয়েছে।");
+  await refreshAdmin();
+ }catch(e){toast(err(e))}
+};
+
+window.submitRequest=async type=>{if(!currentUser)return toast("আগে লগইন করুন।");let amount=Number($(type==="deposit"?"depAmount":"withAmount").value),method=$(type==="deposit"?"depMethod":"withMethod").value,reference=$(type==="deposit"?"depRef":"withAccount").value.trim();if(!Number.isFinite(amount)||amount<=0)return toast("সঠিক পরিমাণ লিখুন।");if(!reference)return toast("রেফারেন্স আইডি বা অ্যাকাউন্ট নম্বর লিখুন।");try{await addDoc(collection(db,"requests"),{uid:currentUser.uid,type,amount,method,reference,status:"pending",createdAt:serverTimestamp()});$(type==="deposit"?"depAmount":"withAmount").value="";$(type==="deposit"?"depRef":"withAccount").value="";toast("ডেমো আবেদন জমা হয়েছে; কোনো টাকা লেনদেন হয়নি।");showPage("history")}catch(e){toast(err(e))}};
+window.saveProfile=async()=>{let name=$("nameInput").value.trim();if(!name)return toast("নাম লিখুন।");try{await setDoc(doc(db,"users",currentUser.uid),{name,email:currentUser.email},{merge:true});await updateProfile(currentUser,{displayName:name});state.name=name;update();toast("প্রোফাইল সংরক্ষিত হয়েছে।")}catch(e){toast(err(e))}};
+window.filterHistory=(type,el)=>{document.querySelectorAll(".tabs .tab").forEach(t=>t.classList.remove("active"));el.classList.add("active");render(type==="all"?state.items:state.items.filter(x=>x.type===type))};
+onAuthStateChanged(auth,async user=>{currentUser=user;if(stopItems){stopItems();stopItems=null}if(stopUser){stopUser();stopUser=null}if(stopVIP){stopVIP();stopVIP=null}isAdminUser=false;$("adminOpen").style.display="none";if(!user){$("authScreen").style.display="flex";$("mainApp").style.display="none";return} $("authScreen").style.display="none";$("mainApp").style.display="block";try{const adminSnap=await getDoc(doc(db,"admins",user.uid));isAdminUser=adminSnap.exists()&&adminSnap.data().role==="admin"&&adminSnap.data().enabled===true;if(isAdminUser)$("adminOpen").style.display="inline-block";let ref=doc(db,"users",user.uid),snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{uid:user.uid,name:user.displayName||"সদস্য",email:user.email||"",createdAt:serverTimestamp(),accountStatus:"active"});let d=(await getDoc(ref)).data()||{};state.name=d.name||user.displayName||"সদস্য";state.email=user.email||"";state.balance=Number(d.demoBalance||0);state.items=[];state.vipPlans=[];update();stopVIP=onSnapshot(query(collection(db,"vipPurchases"),where("uid","==",user.uid)),vs=>{state.vipPlans=vs.docs.map(z=>z.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));update()},e=>toast(err(e)));stopUser=onSnapshot(ref,us=>{if(us.exists()){state.balance=Number(us.data().demoBalance||0);update()}},e=>toast(err(e)));let q=query(collection(db,"requests"),where("uid","==",user.uid),orderBy("createdAt","desc"));stopItems=onSnapshot(q,s=>{state.items=s.docs.map(z=>{let x=z.data();return {...x,id:z.id,date:x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("bn-BD"):"তারিখ প্রক্রিয়াধীন"}});update()},e=>toast(err(e)))}catch(e){toast(err(e))}});
+</script>
+</body></html>

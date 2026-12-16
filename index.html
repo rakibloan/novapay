@@ -42,7 +42,18 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 </style>
 </head>
 <body>
-<div class="app">
+
+<section id="authScreen" style="max-width:480px;min-height:100vh;margin:auto;padding:28px 20px;background:#f4f7f8;display:flex;flex-direction:column;justify-content:center">
+  <div style="text-align:center;margin-bottom:22px"><div style="width:58px;height:58px;border-radius:18px;background:linear-gradient(120deg,#087b68,#20b66b);color:white;display:grid;place-items:center;font-size:28px;font-weight:900;margin:auto">N</div><h1 style="margin:12px 0 4px">NovaPay</h1><p style="margin:0;color:#75858d;font-size:13px">আপনার অ্যাকাউন্টে প্রবেশ করুন</p></div>
+  <div class="formcard">
+    <div class="field"><label>আপনার নাম (নতুন অ্যাকাউন্টে)</label><input id="authName" placeholder="পূর্ণ নাম"></div>
+    <div class="field"><label>ইমেইল</label><input id="authEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+    <div class="field"><label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড"></div>
+    <button class="primary" id="loginBtn">লগইন</button><button class="secondary" id="registerBtn" style="width:100%;margin-top:9px">নতুন অ্যাকাউন্ট খুলুন</button>
+    <button id="resetBtn" style="width:100%;margin-top:12px;background:none;color:#087b68;padding:8px">পাসওয়ার্ড ভুলে গেছেন?</button><p id="authMessage" style="font-size:12px;line-height:1.5;color:#b33;margin:10px 0 0"></p>
+  </div><p style="font-size:11px;line-height:1.5;color:#75858d;text-align:center;margin-top:15px">NovaPay বর্তমানে পরীক্ষামূলক ডেমো। এখানে বাস্তব টাকা জমা, উত্তোলন বা পেমেন্ট হয় না।</p>
+</section>
+\n<div class="app" id="mainApp" style="display:none">
 <header class="top">
  <div class="topline"><div class="brand"><div class="logo">N</div>NovaPay</div><div class="top-actions"><button class="circle" onclick="toast('নোটিফিকেশন সেন্টার শিগগিরই যুক্ত হবে')">♧</button><button class="circle" onclick="showPage('profile')">♙</button></div></div>
  <div class="welcome">স্বাগতম, NovaPay-তে</div><div class="userline"><strong id="welcomeName">নতুন সদস্য</strong><span class="pro">✦ BASIC</span></div>
@@ -63,7 +74,8 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
 </section>
 
 <section id="deposit" class="page"><h2>ডিপোজিট / Add Balance</h2><p class="muted">ওয়ালেটে টাকা যোগ করার আবেদন</p><div class="formcard">
- <div class="field"><label>পেমেন্ট পদ্ধতি</label><select id="depMethod"><option>bKash</option><option>Nagad</option><option>Rocket</option><option>Bank Transfer</option></select></div>
+ <div class="field"><label>পেমেন্ট পদ্ধতি</label><select id="depMethod"><option value="Nagad">নগদ</option><option value="bKash">বিকাশ</option><option value="Rocket">রকেট</option></select></div>
+ <div class="notice" style="margin:10px 0"><b>প্রদর্শিত নম্বর:</b> <span id="depositNumber">01880890459</span><button type="button" class="secondary" style="margin-left:8px;padding:5px 9px" id="copyDepositNumber">কপি</button><div style="font-size:11px;margin-top:6px">এটি বর্তমানে ডেমো প্রোটোটাইপ। বাস্তব টাকা পাঠাবেন না।</div></div>
  <div class="field"><label>পরিমাণ (৳)</label><input id="depAmount" type="number" min="1" placeholder="যেমন 1000"></div>
  <div class="field"><label>Transaction / Reference ID</label><input id="depRef" placeholder="রেফারেন্স আইডি"></div>
  <button class="primary" onclick="submitRequest('deposit')">ডিপোজিট আবেদন জমা দিন</button></div><div class="notice">এটি শুধু ডেমো আবেদন। কোনো নম্বরে টাকা পাঠাবেন না। বাস্তব পেমেন্ট API এখনো সংযুক্ত নয়।</div></section>
@@ -93,19 +105,31 @@ button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
  <button class="nav active" data-page="home" onclick="showPage('home',this)"><i>⌂</i>Home</button><button class="nav" data-page="deposit" onclick="showPage('deposit',this)"><i>＋</i>Deposit</button><button class="nav" data-page="withdraw" onclick="showPage('withdraw',this)"><i>⇧</i>Withdraw</button><button class="nav" data-page="history" onclick="showPage('history',this)"><i>▤</i>History</button><button class="nav" data-page="profile" onclick="showPage('profile',this)"><i>♙</i>Profile</button>
 </nav><div class="toast" id="toast"></div>
 </div>
-<script>
-const state={balance:0,items:[],name:'নতুন সদস্য',email:''};
-const money=n=>'৳ '+Number(n||0).toLocaleString('bn-BD',{maximumFractionDigits:2});
-function showPage(id,el){document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none'});let page=document.getElementById(id);page.classList.add('active');page.style.display=id==='home'?'block':'block';document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function save(){try{localStorage.setItem('novapay-demo',JSON.stringify(state))}catch(e){}}
-function load(){try{let s=JSON.parse(localStorage.getItem('novapay-demo')||'{}');Object.assign(state,s)}catch(e){};update()}
-function submitRequest(type){let amount=Number(document.getElementById(type==='deposit'?'depAmount':'withAmount').value);if(!amount||amount<=0)return toast('সঠিক পরিমাণ লিখুন');let method=document.getElementById(type==='deposit'?'depMethod':'withMethod').value;let ref=type==='deposit'?document.getElementById('depRef').value.trim():document.getElementById('withAccount').value.trim();if(type==='deposit'&&!ref)return toast('Transaction / Reference ID লিখুন');if(type==='withdraw'&&!ref)return toast('অ্যাকাউন্ট নম্বর লিখুন');let item={type,amount,method,ref,status:'Demo — Pending',date:new Date().toLocaleString('bn-BD')};state.items.unshift(item);save();update();document.getElementById(type==='deposit'?'depAmount':'withAmount').value='';if(type==='deposit')document.getElementById('depRef').value='';else document.getElementById('withAccount').value='';toast('ডেমো আবেদন সংরক্ষিত হয়েছে; কোনো টাকা লেনদেন হয়নি');showPage('history')}
-function update(){document.getElementById('balance').textContent=money(state.balance);document.getElementById('welcomeName').textContent=state.name;document.getElementById('profileName').textContent=state.name;document.getElementById('nameInput').value=state.name;document.getElementById('emailInput').value=state.email||'';let dep=state.items.filter(x=>x.type==='deposit').reduce((a,x)=>a+x.amount,0),wd=state.items.filter(x=>x.type==='withdraw').reduce((a,x)=>a+x.amount,0);document.getElementById('todayDeposit').textContent=money(dep);document.getElementById('todayWithdraw').textContent=money(wd);renderItems(state.items)}
-function saveProfile(){state.name=document.getElementById('nameInput').value.trim()||'নতুন সদস্য';state.email=document.getElementById('emailInput').value.trim();save();update();toast('ডেমো প্রোফাইল সংরক্ষিত হয়েছে')}
-function renderItems(items){let html=items.length?items.map(x=>`<div class="activity"><div class="ico">${x.type==='deposit'?'↙':'↗'}</div><div class="detail"><b>${x.type==='deposit'?'Deposit':'Withdraw'} · ${x.method}</b><small>${x.date} · ${x.status}</small></div><div class="money ${x.type==='deposit'?'positive':'negative'}">${x.type==='deposit'?'+':'−'}${money(x.amount)}</div></div>`).join(''):'<div class="empty">এখনো কোনো আবেদন নেই</div>';document.getElementById('historyList').innerHTML=html;document.getElementById('liveActivity').innerHTML=html}
-function filterHistory(type,el){document.querySelectorAll('.tabs .tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderItems(type==='all'?state.items:state.items.filter(x=>x.type===type))}
-load();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const firebaseConfig={apiKey:"AIzaSyBKSr93VoHdvL22kTw9C2HnGCC-Y06MoZA",authDomain:"novapay-2a746.firebaseapp.com",projectId:"novapay-2a746",storageBucket:"novapay-2a746.firebasestorage.app",messagingSenderId:"607031792751",appId:"1:607031792751:web:cd0c82b63ea16e340be99a",measurementId:"G-88PCVT0JT9"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+$("copyDepositNumber").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("01880890459");toast("নম্বর কপি হয়েছে");}catch(e){toast("নম্বরটি হাতে কপি করুন: 01880890459");}});
+const money=n=>"৳ "+Number(n||0).toLocaleString("bn-BD",{maximumFractionDigits:2});
+let currentUser=null,stopItems=null,state={name:"সদস্য",email:"",items:[]};
+function msg(s,ok=false){$("authMessage").textContent=s;$("authMessage").style.color=ok?"#087b68":"#b33"}
+function err(e){const m={"auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে—লগইন করুন।","auth/invalid-email":"ইমেইল ঠিক নয়।","auth/weak-password":"কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।","auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড সঠিক নয়.","permission-denied":"Firestore Rules অনুমতি দিচ্ছে না।"};return m[e.code]||e.message||"আবার চেষ্টা করুন।"}
+$("loginBtn").onclick=async()=>{let e=$("authEmail").value.trim(),p=$("authPassword").value;if(!e||!p)return msg("ইমেইল ও পাসওয়ার্ড লিখুন।");try{await signInWithEmailAndPassword(auth,e,p);msg("লগইন সফল।",true)}catch(x){msg(err(x))}};
+$("registerBtn").onclick=async()=>{let n=$("authName").value.trim(),e=$("authEmail").value.trim(),p=$("authPassword").value;if(!n)return msg("নতুন অ্যাকাউন্টের জন্য নাম লিখুন।");if(!e||p.length<6)return msg("সঠিক ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");try{let c=await createUserWithEmailAndPassword(auth,e,p);await updateProfile(c.user,{displayName:n});await setDoc(doc(db,"users",c.user.uid),{uid:c.user.uid,name:n,email:e,createdAt:serverTimestamp(),accountStatus:"active"});msg("অ্যাকাউন্ট তৈরি হয়েছে।",true)}catch(x){msg(err(x))}};
+$("resetBtn").onclick=async()=>{let e=$("authEmail").value.trim();if(!e)return msg("আগে ইমেইল লিখুন।");try{await sendPasswordResetEmail(auth,e);msg("রিসেট লিংক ইমেইলে পাঠানো হয়েছে।",true)}catch(x){msg(err(x))}};
+window.logout=()=>signOut(auth);
+window.toast=s=>{let t=$("toast");t.textContent=s;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2800)};
+window.showPage=id=>{document.querySelectorAll(".page").forEach(p=>{p.classList.remove("active");p.style.display="none"});let p=$(id);if(p){p.classList.add("active");p.style.display="block"}document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));window.scrollTo({top:0,behavior:"smooth"})};
+function render(items){let h=items.length?items.map(x=>`<div class="activity"><div class="ico">${x.type==="deposit"?"↙":"↗"}</div><div class="detail"><b>${x.type==="deposit"?"Deposit":"Withdraw"} · ${safe(x.method)}</b><small>${x.date} · ${safe(x.status)}</small></div><div class="money ${x.type==="deposit"?"positive":"negative"}">${x.type==="deposit"?"+":"−"}${money(x.amount)}</div></div>`).join(""):'<div class="empty">এখনো কোনো আবেদন নেই</div>';$("historyList").innerHTML=h;$("liveActivity").innerHTML=h}
+function safe(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function update(){ $("balance").textContent=money(0);$("welcomeName").textContent=state.name;$("profileName").textContent=state.name;$("nameInput").value=state.name;$("emailInput").value=state.email; $("todayDeposit").textContent=money(state.items.filter(x=>x.type==="deposit").reduce((a,x)=>a+Number(x.amount),0));$("todayWithdraw").textContent=money(state.items.filter(x=>x.type==="withdraw").reduce((a,x)=>a+Number(x.amount),0));render(state.items)}
+window.submitRequest=async type=>{if(!currentUser)return toast("আগে লগইন করুন।");let amount=Number($(type==="deposit"?"depAmount":"withAmount").value),method=$(type==="deposit"?"depMethod":"withMethod").value,reference=$(type==="deposit"?"depRef":"withAccount").value.trim();if(!Number.isFinite(amount)||amount<=0)return toast("সঠিক পরিমাণ লিখুন।");if(!reference)return toast("রেফারেন্স আইডি বা অ্যাকাউন্ট নম্বর লিখুন।");try{await addDoc(collection(db,"requests"),{uid:currentUser.uid,type,amount,method,reference,status:"pending",createdAt:serverTimestamp()});$(type==="deposit"?"depAmount":"withAmount").value="";$(type==="deposit"?"depRef":"withAccount").value="";toast("ডেমো আবেদন জমা হয়েছে; কোনো টাকা লেনদেন হয়নি।");showPage("history")}catch(e){toast(err(e))}};
+window.saveProfile=async()=>{let name=$("nameInput").value.trim();if(!name)return toast("নাম লিখুন।");try{await setDoc(doc(db,"users",currentUser.uid),{name,email:currentUser.email},{merge:true});await updateProfile(currentUser,{displayName:name});state.name=name;update();toast("প্রোফাইল সংরক্ষিত হয়েছে।")}catch(e){toast(err(e))}};
+window.filterHistory=(type,el)=>{document.querySelectorAll(".tabs .tab").forEach(t=>t.classList.remove("active"));el.classList.add("active");render(type==="all"?state.items:state.items.filter(x=>x.type===type))};
+onAuthStateChanged(auth,async user=>{currentUser=user;if(stopItems){stopItems();stopItems=null}if(!user){$("authScreen").style.display="flex";$("mainApp").style.display="none";return} $("authScreen").style.display="none";$("mainApp").style.display="block";try{let ref=doc(db,"users",user.uid),snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{uid:user.uid,name:user.displayName||"সদস্য",email:user.email||"",createdAt:serverTimestamp(),accountStatus:"active"});let d=(await getDoc(ref)).data()||{};state.name=d.name||user.displayName||"সদস্য";state.email=user.email||"";state.items=[];update();let q=query(collection(db,"requests"),where("uid","==",user.uid),orderBy("createdAt","desc"));stopItems=onSnapshot(q,s=>{state.items=s.docs.map(z=>{let x=z.data();return {...x,id:z.id,date:x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("bn-BD"):"তারিখ প্রক্রিয়াধীন"}});update()},e=>toast(err(e)))}catch(e){toast(err(e))}});
 </script>
 </body></html>
